@@ -2,64 +2,62 @@
 
 *Hyland Point is your laboratory.*
 
-A Schedule I product-effect mod by **sxmxc**. Mix **Infected** to give consumers a persistent zombie appearance. NPCs also get the native zombie voice. They keep working, trading and following their schedules. Mix **Antidote** to cure one consumer at a time.
+Sell a customer a batch of **Infected** and they'll turn up for work tomorrow green, groaning and still happy to do business. They'll stay that way until you get them to take **Antidote**.
 
-## Recipes
-
-Use a standard mixing station. Start with **OG Kush** and feed each result into the next step.
-
-| Add | Look for |
-| --- | --- |
-| Chili | Spicy |
-| Energy Drink | Euphoric |
-| Battery | Zombifying |
-| Gasoline | **Infected** replaces Zombifying |
-| Paracetamol | **Antidote** replaces Infected |
-
-Set some product aside after Gasoline if you want both batches. The last two rules also work with other products when the precursor survives the game's mix calculation. Native reactions can change other effects. The normal eight-effect limit applies.
-
-This sequence was simulated twice with the installed 0.4.8f10 default map and ingredient data. The compiled rules were checked in both DLLs. Gameplay and automated production still need playtesting. Randomized maps, previously discovered recipes and other mixing mods can change results.
-
-## Who gets infected
-
-- NPCs receive the effect on consumption. Samples, direct sales, scheduled contracts and dealer deliveries can lead to consumption. Native handovers use the **first item**. Offer a single product when targeting a cure. Rejected deals, inventory transfers and supplying a dealer alone do nothing.
-- Players with a platform ID can consume both products. The player transformation is visual. There is no speed penalty, new combat behavior or contact spread.
-- Infection belongs to the save. It survives normal effect expiry, other products, sleep and reload. Repeated doses do not stack. Antidote wins if both effects are present.
-- Vanilla Zombifying keeps its native duration and consequences. Antidote removes only the persistent infection. A separate vanilla effect can keep someone looking zombified until it expires. Temporary eye tints and voice pitch changes can take priority.
+You can try your own supply, too. Players get the zombie look. Only NPCs get the voice. Infection leaves movement and daily routines alone, and it doesn't spread by touch.
 
 ## Install
 
-Target **Schedule I 0.4.8** on Windows. IL2CPP is the primary runtime. Mono is also built. This is an alpha with no in-game validation yet.
+Lab Rats 1.0.0 targets **Schedule I 0.4.9 on Windows**. Pick the download for your Steam branch. If you're unsure, look for `Game Type` in `MelonLoader/Latest.log`.
 
-1. Back up your save and install [MelonLoader](https://github.com/LavaGang/MelonLoader) for your branch.
-2. Extract [S1API.Forked 3.3.0](https://github.com/ifBars/S1API/releases/tag/v3.3.0) into the game directory with its supplied Mods, Plugins and UserLibs. IL2CPP requires `UserLibs/S1Interop.Runtime.dll`.
-3. Extract **one** ZIP from [packages](packages/) into the game directory. Choose `Il2cpp` for the default branch or `Mono` for alternate. Check that the matching `LabRats_*.dll` is in `Mods`. Remove older Lab Rats DLLs.
-
-**Multiplayer is experimental.** Install matching Lab Rats and S1API versions on every peer. Host saves, live consumption and late join restoration need a real multiplayer test. A missing NPC wrapper or platform ID can prevent application. Distant impostors may still show normal textures.
-
-**Saves and removal.** Existing slots without Lab Rats data start clear. The host stores infection IDs under `Modded/Saveables/LabRatsSave/` in each save. Before uninstalling, back up your slot, cure consumers and retire affected stock. Custom IDs can remain in product definitions and known recipes even after stock is gone. Loading without the mod can drop properties and re-saving can make that loss permanent. Restoring a pre-mod backup is safest. Remove the Lab Rats DLL with the game closed.
-
-## Development
-
-Use Windows, PowerShell 7, Git, just, .NET 10 SDK, .NET 8 runtime for the pinned S1Interop 0.1.0 tool, and VS Code with C# Dev Kit. The generated S1API project targets .NET Standard 2.1 and .NET 6. Local references must match the game patch.
-
-Copy [example.build.props](example.build.props) to ignored `local.build.props` and edit your paths. Both loader roots can point to the active IL2CPP game if it contains MelonLoader net35 and net6. Set `MonoAssembliesPath` to the separate Mono Managed directory. Keep its matching `globalgamemanagers` next to Managed. Use the active game's generated `MelonLoader/Il2CppAssemblies`. Keep `AutomateLocalDeployment=false`.
-
-Run `just setup` to restore and prepare editor references. Existing overrides are preserved. Open `LabRats.sln` with **DualRuntime / Any CPU**. One `dotnet build .\LabRats.csproj -c DualRuntime` builds both DLLs from shared Mono-style C#.
-
-| Command | Purpose |
+| Steam branch | Download |
 | --- | --- |
-| `just` | List commands |
-| `just setup` / `just build` | Prepare references / build both runtimes |
-| `just clean` | Remove build and staging output, keeping packages and editor references |
-| `just version` | Print the authoritative `VERSION` |
-| `just bump major`, `minor` or `patch` | Increment the core version. Optionally append `alpha` or `beta` to start at .1 |
-| `just bump alpha`, `beta` or `stable` | Increment a prerelease, promote alpha to beta, or remove the suffix. From stable, alpha or beta starts the next patch |
-| `just package` | Rebuild, stage both DLLs and create one ZIP per runtime |
-| `just verify` | Rebuild and compare existing packages without updating them. Run automated checks |
-| `just ci` | Check syntax, metadata, packages and tests without game references |
-| `just release` | With explicit authorization, verify the current version, tag HEAD and push branch and tag atomically |
+| Default (IL2CPP) | [LabRats-1.0.0-Il2cpp.zip](packages/LabRats-1.0.0-Il2cpp.zip) |
+| Alternate (Mono) | [LabRats-1.0.0-Mono.zip](packages/LabRats-1.0.0-Mono.zip) |
 
-Use `major.minor.patch` with optional `-alpha.N` or `-beta.N`. Bumps only edit `VERSION`. For a release, add the matching [changelog](CHANGELOG.md) section, run packaging, verification and [playtests](docs/testing.md), and review the two DLLs and two ZIPs for version control. Release requires a clean branch, a single origin push URL and an unused `v<VERSION>` tag. It creates an annotated tag. It does not publish a GitHub release. If the push fails, inspect both remote refs and HEAD before using the printed recovery command. Keep the local tag.
+1. Back up your save. Install [MelonLoader](https://github.com/LavaGang/MelonLoader) and run the game once, then close it.
+2. Extract [S1API.Forked 3.3.0](https://github.com/ifBars/S1API/releases/tag/v3.3.0) into the folder containing `Schedule I.exe`. Keep the supplied `Mods`, `Plugins` and `UserLibs` folders together. On IL2CPP, check for `UserLibs/S1Interop.Runtime.dll`.
+3. Remove any older `LabRats_*.dll` from `Mods`. Extract **one** Lab Rats ZIP beside `Schedule I.exe`. You should have a single Lab Rats DLL in `Mods`.
 
-See [implementation notes](docs/implementation-notes.md) for lifecycle, mixing, networking and compiler limitations. Enable `LabRats / DebugLogs` in MelonPreferences for diagnostics.
+On startup, look for `[Lab_Rats] Hyland Point is your laboratory.` in `MelonLoader/Latest.log`.
+
+## Mix a batch
+
+Already making **Zombifying**? Add **Gasoline** to get **Infected**. Set half aside, then add **Paracetamol** to the rest for **Antidote**. That last step replaces Infected, so keep the batches separate.
+
+<details>
+<summary>Full recipe from OG Kush</summary>
+
+Start with OG Kush at a regular mixing station. Use the result of each row as the input for the next.
+
+| Step | Add | Check the label for |
+| --- | --- | --- |
+| 1 | Chili | Spicy |
+| 2 | Energy Drink | Euphoric |
+| 3 | Battery | Zombifying |
+| 4 | Gasoline | Infected |
+| 5 | Paracetamol | Antidote |
+
+This route uses the default mixing map. Randomized maps, saved recipes and other mixing mods can change the result. Check the label before you sell.
+
+</details>
+
+## Give someone the cure
+
+**Hand over just the Antidote.** The game picks the first item in a deal for the customer to consume. If you put something else first, they may walk away with the cure still in their pocket.
+
+Samples, direct sales, scheduled deals and dealer sales can all deliver a dose. The effect kicks in when the customer consumes it. Just stocking a dealer's inventory won't infect anyone.
+
+Infection survives sleep, other products and save reloads. Repeat doses don't stack. One cure clears one person's infection.
+
+**Still green?** The game's own Zombifying effect runs on a timer. Antidote clears the Lab Rats infection, and any active Zombifying effect wears off on its usual schedule. Other effects can temporarily change eye color or voice pitch. Check up close, since distant NPCs can look normal.
+
+## Saves and co-op
+
+You can use an existing save. Each slot keeps its own infections. **Co-op is experimental.** The host saves everyone's infections. Use the same Lab Rats and S1API versions on every machine.
+
+**Before uninstalling**, back up the slot, cure anyone you want to keep healthy and clear out your stock. Close the game and remove the Lab Rats DLL. Saved recipes and product definitions can still reference the custom effects. Saving again without the mod can permanently strip those effects. Restoring a pre-mod backup is the safest way back.
+
+---
+
+Lab Rats by **sxmxc** · [Changelog](CHANGELOG.md) · [Build from source](docs/development.md) · [How it works](docs/implementation-notes.md) · [Playtesting](docs/testing.md)

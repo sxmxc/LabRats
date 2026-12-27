@@ -11,7 +11,7 @@ $hash = (Get-FileHash -LiteralPath "$Game/GameAssembly.dll" -Algorithm SHA512).H
 if ($config -notmatch ('GameAssemblyHash\s*=\s*"' + $hash + '"')) { throw 'Regenerate IL2CPP references in MelonLoader.' }
 function Get-GameVersion($file) {
     $data = [Text.Encoding]::UTF8.GetString([IO.File]::ReadAllBytes($file))
-    if ($data -notmatch '\b0\.4\.8(?:f\d+)?\b') { throw "Expected Schedule I 0.4.8 in $file" }
+    if ($data -notmatch '\b0\.4\.9(?:f\d+)?\b') { throw "Expected Schedule I 0.4.9 in $file" }
     $Matches[0]
 }
 $version = Get-GameVersion "$Game/Schedule I_Data/globalgamemanagers"
