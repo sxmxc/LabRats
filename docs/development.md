@@ -43,8 +43,12 @@ just build
 
 Add a matching heading such as `## 1.0.0` to the [changelog](../CHANGELOG.md) and update the [download links](../README.md#install). Run `just package`, retire the previous ZIPs, then run `just verify` and `just ci`. Keep only the two DLLs under `packages/mods` and their two versioned ZIPs under `packages`. Each ZIP should contain a single `mods/LabRats_*.dll`. [Playtest the packaged builds](testing.md) before tagging.
 
-## Tag and push
+## Publish a GitHub Release
 
-Run `just release` only when ready to push the committed version. It requires a clean local branch, one push URL for `origin` and an unused `v<VERSION>` tag. It verifies the packages, creates an annotated tag at HEAD and pushes the branch and tag atomically. Publishing a GitHub release is a separate step.
+Run `just release` only when ready to publish the committed version. It requires a clean local branch, one push URL for `origin` and an unused `v<VERSION>` tag. It verifies the packages, creates an annotated tag at HEAD and pushes the branch and tag atomically.
+
+Pushing a version tag such as `v1.0.0` starts the [Release workflow](../.github/workflows/release.yml). It runs CI on the tagged commit, checks that the tag still points there and publishes the matching changelog section with the IL2CPP and Mono ZIPs. Alpha and beta tags produce prereleases and leave the latest stable release in place.
 
 If the push fails, the tag stays local. Compare HEAD and both remote refs with the values in the error before retrying the printed push command. Use a disposable checkout and a local bare remote to test this workflow.
+
+If the push succeeds but publishing fails, check the Release run in GitHub Actions and look for an existing release or partial draft. For a transient failure with no release or draft, rerun the failed job on the same tag.

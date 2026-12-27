@@ -36,6 +36,6 @@ ci:
 verify:
     @./scripts/tasks.ps1 verify
 
-# Verify and push the branch and tag atomically to origin.
+# Verify and push the branch and tag to trigger GitHub publication.
 release:
     @./scripts/tasks.ps1 release
